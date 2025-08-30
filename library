@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>중세 도서관 미궁 구조</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .maze-container {
+      display: grid;
+      grid-template-columns: repeat(5, 100px);
+      grid-template-rows: repeat(5, 100px);
+      gap: 5px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+    .room {
+      background-color: #e0e0e0;
+      border: 2px solid #999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      text-align: center;
+      padding: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .room:hover {
+      background-color: #d1c4e9;
+    }
+    .entrance {
+      background-color: #81c784;
+    }
+    .library {
+      background-color: #64b5f6;
+    }
+    .restricted {
+      background-color: #e57373;
+    }
+    .scriptorium {
+      background-color: #fff176;
+    }
+    .tooltip {
+      display: none;
+      position: absolute;
+      background-color: #fff;
+      padding: 6px;
+      border: 1px solid #ccc;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      z-index: 1000;
+      max-width: 200px;
+    }
+  </style>
+</head>
+<body>
+  <h1>중세 수도원 도서관 - 미궁 구조</h1>
+  <div class="maze-container">
+    <div class="room entrance" data-info="입구: 수도원의 대문. 경건한 침묵이 시작되는 곳.">입구</div>
+    <div class="room" data-info="회랑: 수도사들이 지나는 통로.">회랑</div>
+    <div class="room library" data-info="도서관: 금서가 보관되어 있는 장소.">도서관</div>
+    <div class="room" data-info="기도실: 사유와 통찰의 공간.">기도실</div>
+    <div class="room restricted" data-info="금서실: 일반 접근이 금지된 공간.">금서실</div>
+    <div class="room" data-info="복도: 미로처럼 얽힌 경로.">복도</div>
+    <div class="room scriptorium" data-info="필사실: 수도사들이 책을 베껴 쓰는 장소.">필사실</div>
+    <div class="room" data-info="보관실: 서적과 자료를 보관하는 공간.">보관실</div>
+    <div class="room restricted" data-info="암호실: 해독 불가한 기록들이 숨겨진 장소.">암호실</div>
+    <div class="room" data-info="창고: 책과 사본들이 쌓여 있는 곳.">창고</div>
+  </div>
+
+  <div id="tooltip" class="tooltip"></div>
+
+  <script>
+    const rooms = document.querySelectorAll('.room');
+    const tooltip = document.getElementById('tooltip');
+
+    rooms.forEach(room => {
+      room.addEventListener('mouseenter', e => {
+        tooltip.style.display = 'block';
+        tooltip.textContent = room.getAttribute('data-info');
+      });
+
+      room.addEventListener('mousemove', e => {
+        tooltip.style.left = e.pageX + 10 + 'px';
+        tooltip.style.top = e.pageY + 10 + 'px';
+      });
+
+      room.addEventListener('mouseleave', () => {
+        tooltip.style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>
